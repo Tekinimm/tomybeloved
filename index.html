@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zehra'ya Özel ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #0a0e27 0%, #1a1a3e 50%, #2d1b3d 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* Yıldızlar için animasyon */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Ana container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Giriş sayfası */
+        .welcome-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .main-title {
+            font-size: 4em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b9d, #ffc371, #ff6b9d);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            color: #ffc371;
+        }
+
+        /* Kalp animasyonu */
+        .floating-hearts {
+            position: fixed;
+            bottom: -50px;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatUp 8s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+
+        /* Butonlar */
+        .enter-btn {
+            padding: 20px 50px;
+            font-size: 1.3em;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(255, 107, 157, 0.4);
+            font-family: 'Georgia', serif;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(255, 107, 157, 0.6);
+        }
+
+        /* İçerik bölümleri */
+        .content-section {
+            display: none;
+            min-height: 100vh;
+            padding: 50px 20px;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ffc371;
+            text-shadow: 0 0 20px rgba(255, 195, 113, 0.5);
+        }
+
+        /* Kart tasarımı */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .card h3 {
+            color: #ff6b9d;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        /* Özel mesaj bölümü */
+        .message-box {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(196, 69, 105, 0.2));
+            border-radius: 25px;
+            padding: 50px;
+            margin: 50px 0;
+            text-align: center;
+            border: 2px solid rgba(255, 107, 157, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .message-box .message-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-text {
+            font-size: 1.5em;
+            line-height: 2;
+            font-style: italic;
+            margin: 30px 0;
+        }
+
+        /* Navigasyon */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 15px 35px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffc371;
+            border-radius: 30px;
+            color: #ffc371;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            font-family: 'Georgia', serif;
+        }
+
+        .nav-btn:hover {
+            background: #ffc371;
+            color: #0a0e27;
+            transform: scale(1.05);
+        }
+
+        /* İnteraktif galeri */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .gallery-item::after {
+            content: attr(data-text);
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.3em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Geri dön butonu */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .message-box {
+                padding: 30px;
+            }
+        }
+
+        /* Signature */
+        .signature {
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            font-size: 1em;
+            color: #ffc371;
+            font-style: italic;
+            z-index: 1000;
+            text-shadow: 0 0 10px rgba(255, 195, 113, 0.5);
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .signature {
+                font-size: 0.85em;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        /* Özel sayaç */
+        .counter-section {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .counter {
+            font-size: 4em;
+            color: #ff6b9d;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.8);
+            margin: 20px 0;
+        }
+
+        .counter-label {
+            font-size: 1.5em;
+            color: #ffc371;
+        }
+    </style>
+</head>
+<body>
+    <!-- Yıldızlar -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Kalpler -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <!-- İmza -->
+    <div class="signature">Seni çok seven sevgilin Emre 💖</div>
+
+    <!-- Giriş Sayfası -->
+    <div class="welcome-section" id="welcomeSection">
+        <div class="container">
+            <h1 class="main-title">Zehra'ya Özel</h1>
+            <p class="subtitle">Seni düşünerek hazırladığım küçük dünya...</p>
+            <button class="enter-btn" onclick="enterSite()">✨ Gir ✨</button>
+        </div>
+    </div>
+
+    <!-- Geri Dön Butonu -->
+    <button class="back-btn" id="backBtn" style="display: none;" onclick="goBack()">← Geri</button>
+
+    <!-- Ana İçerik -->
+    <div class="content-section" id="mainContent">
+        <div class="container">
+            <h2 class="section-title">💖 Hoş Geldin Zehra 💖</h2>
+            
+            <div class="message-box">
+                <div class="message-content">
+                    <p class="message-text">
+                        "Hayatımın en güzel yıldızı sensin. 
+                        Her gün seninle daha özel, her an seninle daha anlamlı.
+                        Bu küçük web sitesi, sana olan sevgimin dijital bir yansıması..."
+                    </p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showSection('memories')">💭 Özel Anılarımız</button>
+                <button class="nav-btn" onclick="showSection('reasons')">💝 Seni Sevme Nedenlerim</button>
+                <button class="nav-btn" onclick="showSection('gallery')">🌟 Emoji Galerimiz</button>
+                <button class="nav-btn" onclick="showSection('counter')">⏰ Birlikte Geçirdiğimiz Zaman</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anılar Bölümü -->
+    <div class="content-section" id="memories">
+        <div class="container">
+            <h2 class="section-title">💭 Özel Anılarımız</h2>
+            
+            <div class="card" onclick="this.style.transform='scale(1.02)'">
+                <h3>İlk Buluşmamız 🌸</h3>
+                <p>O gece evine gelirken hissettiğim hislerin tarifi yoktu. Kalbim çok hızlı çarpıyordu, içimde bambaşka bir heyecan vardı. Sanki hayatımın bir dönüm noktasındaydım ama henüz farkında değildim. Seninle geçirdiğim o ilk anlar, hayatımın en değerli anılarından biri oldu.</p>
+            </div>
+
+            <div class="card" onclick="this.style.transform='scale(1.02)'">
+                <h3>İlk Sohbetimiz 💬</h3>
+                <p>Böyle bir tesadüf olabilir mi? Yoksa kader miydi? O gece seninle konuşmaya başladığımızda hiç bitmesin istedim. Her cümlen, her sözcüğün bir anlam ifade ediyordu. Sanki yıllardır tanıyormuşuz gibi rahat, doğal ve samimiydi. Belki de tesadüf değildi, belki de bizi bir araya getiren bir güç vardı.</p>
+            </div>
+
+            <div class="card" onclick="this.style.transform='scale(1.02)'">
+                <h3>En Güzel Anım 💕</h3>
+                <p>Seninle geçirdiğim her an özel, ama bazı anlar vardır ki kalbimizde özel bir yer tutar. Sen benim için o özel ansın.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showSection('mainContent')">🏠 Ana Sayfa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sebepler Bölümü -->
+    <div class="content-section" id="reasons">
+        <div class="container">
+            <h2 class="section-title">💝 Seni Sevme Nedenlerim</h2>
+            
+            <div class="card">
+                <h3>1. Sen Olman 💫</h3>
+                <p>Her şeyden önce, sen olduğun için. Senin o eşsiz kişiliğin, senin o muhteşem ruhun, senin o benzersiz varlığın... Sen sadece sen olduğun için bile seni sevmem için yeterli bir sebep.</p>
+            </div>
+
+            <div class="card">
+                <h3>2. İdeallerinin ve Hayallerinin Olması 🌠</h3>
+                <p>Hayata dair hedeflerin, ideallerin var. Geleceğe dair umutlarla dolu gözlerin, hayallerini gerçekleştirme azminde ışıldıyor. Bu tutkun, bu kararlılığın beni her zaman etkiledi. Seninle geleceği hayal etmek çok güzel çünkü sen hayallerini yaşayan birisin.</p>
+            </div>
+
+            <div class="card">
+                <h3>3. Hırslı Olman 💪</h3>
+                <p>Hayattaki hırsın, azmin ve başarmak için gösterdiğin çaba inanılmaz. Pes etmeyen, vazgeçmeyen tavrın bana hep ilham verdi. İstediğin şeyin peşinden koşma kararlılığın, başarıya olan inancın... Senin bu gücün beni her zaman gururlandırıyor ve daha da çok sevmeme sebep oluyor.</p>
+            </div>
+
+            <div class="card">
+                <h3>4. Gelecek Planlarımızın Olması 🗺️</h3>
+                <p>Birlikte geleceği planlamak, hayaller kurmak muhteşem bir duygu. Seninle yapacağımız her planı düşünmek bile beni mutlu ediyor. Ortak hedeflerimiz, beraber yaşayacağımız anılar, birlikte inşa edeceğimiz gelecek... Bunları seninle planlamak bana umut veriyor ve bizi daha da yakınlaştırıyor.</p>
+            </div>
+
+            <div class="card">
+                <h3>5. Beraber Kaliteli Vakit Geçirebiliyor Olmamız ⏳</h3>
+                <p>Seninle geçirdiğim her an değerli ve anlamlı. Sessizce yan yana otursak bile o anlar bile özel. Konuştuğumuzda saatler saniyeye dönüşüyor, güldüğümüzde dünya duruyormuş gibi hissediyorum. Seninle kaliteli vakit geçirebilmek, birbirimizle bu kadar uyumlu olmak paha biçilmez bir şey.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showSection('mainContent')">🏠 Ana Sayfa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Galeri Bölümü -->
+    <div class="content-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">🌟 Bizim Emoji Dünyamız</h2>
+            
+            <div class="gallery">
+                <div class="gallery-item">😁</div>
+                <div class="gallery-item">🤕</div>
+                <div class="gallery-item">🥹</div>
+                <div class="gallery-item">🙏</div>
+                <div class="gallery-item" data-text="Twin">🥀</div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showSection('mainContent')">🏠 Ana Sayfa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sayaç Bölümü -->
+    <div class="content-section" id="counter">
+        <div class="container">
+            <h2 class="section-title">⏰ Seninle Geçen Her An</h2>
+            
+            <div class="counter-section">
+                <p class="counter-label">Tanıştığımızdan beri geçen</p>
+                <div class="counter" id="dayCounter">0</div>
+                <p class="counter-label">gün, ve her gün daha da güzelleşiyor...</p>
+            </div>
+
+            <div class="message-box" style="margin-top: 50px;">
+                <div class="message-content">
+                    <p class="message-text">
+                        "Zamanın durduğu yer seninle olduğum andır.
+                        Geçen her saniye, her dakika, her saat...
+                        Hepsi seninle daha değerli."
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 50px; text-align: center;">
+                <h3>💫 Sayaç Tarihini Ayarla</h3>
+                <p style="margin: 20px 0;">İlk tanıştığımız tarihi gir ve sayaç otomatik güncellensin:</p>
+                <input type="date" id="startDate" style="padding: 15px; font-size: 1.1em; border-radius: 10px; border: 2px solid #ff6b9d; background: rgba(255,255,255,0.1); color: white; margin: 10px;">
+                <button onclick="updateCounter()" style="padding: 15px 30px; font-size: 1.1em; background: #ff6b9d; border: none; border-radius: 10px; color: white; cursor: pointer; margin: 10px;">Güncelle</button>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showSection('mainContent')">🏠 Ana Sayfa</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Yıldızlar oluşturma
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Kalpler oluşturma
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 8000);
+            }, 1000);
+        }
+
+        // Site girişi
+        function enterSite() {
+            document.getElementById('welcomeSection').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('backBtn').style.display = 'block';
+        }
+
+        // Bölüm gösterme
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Geri dön
+        function goBack() {
+            const activeSections = document.querySelectorAll('.content-section.active');
+            if (activeSections.length > 0 && activeSections[0].id !== 'mainContent') {
+                showSection('mainContent');
+            } else {
+                document.getElementById('welcomeSection').style.display = 'flex';
+                document.getElementById('backBtn').style.display = 'none';
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+            }
+        }
+
+        // Sayaç güncelleme
+        function updateCounter() {
+            const startDate = document.getElementById('startDate').value;
+            if (startDate) {
+                localStorage.setItem('zehraStartDate', startDate);
+                calculateDays();
+            }
+        }
+
+        function calculateDays() {
+            const startDate = localStorage.getItem('zehraStartDate');
+            if (startDate) {
+                const start = new Date(startDate);
+                const today = new Date();
+                const diffTime = Math.abs(today - start);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                document.getElementById('dayCounter').textContent = diffDays;
+            }
+        }
+
+        // Sayfa yüklendiğinde
+        window.onload = function() {
+            createStars();
+            createHearts();
+            calculateDays();
+            
+            // Varsayılan tarih ayarla
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').value = localStorage.getItem('zehraStartDate') || today;
+        };
+    </script>
+</body>
+</html>
